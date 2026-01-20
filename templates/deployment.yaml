@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-{{ .Values.podName }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: pod-{{ .Values.podName }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: pod-{{ .Values.podName }}
+  template:
+    metadata:
+      labels:
+        app: pod-{{ .Values.podName }}
+    spec:
+      containers:
+        - name: my-container-aa0043974
+          image: repobc.duckdns.org:5000/erwin_aa0043974:latest
+          ports:
+            - containerPort: 80
